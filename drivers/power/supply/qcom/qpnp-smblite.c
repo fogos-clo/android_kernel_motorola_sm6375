@@ -676,6 +676,8 @@ static int smblite_batt_get_prop(struct power_supply *psy,
 		/* For battery, INPUT_CURRENT_LIMIT equates to INPUT_SUSPEND */
 		rc = smblite_lib_get_prop_input_suspend(chg, &val->intval);
 		break;
+	case POWER_SUPPLY_PROP_ONLINE:
+		return -EINVAL;
 	default:
 		pr_err("batt power supply prop %d not supported\n", psp);
 		return -EINVAL;

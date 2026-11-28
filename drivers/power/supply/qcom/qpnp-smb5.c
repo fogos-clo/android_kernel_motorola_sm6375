@@ -1384,6 +1384,12 @@ static int smb5_batt_get_prop(struct power_supply *psy,
 		rc = smblib_get_prop_from_bms(chg,
 				SMB5_QG_TIME_TO_FULL_NOW, &pval->intval);
 		break;
+	case POWER_SUPPLY_PROP_ONLINE:
+		/*
+		 * qcom_battery registers as POWER_SUPPLY_TYPE_MAINS, so
+		 * power_supply_update_gen_leds() queries PROP_ONLINE on every change.
+		 */
+		return -EINVAL;
 	default:
 		pr_err("batt power supply prop %d not supported\n", psp);
 		return -EINVAL;
